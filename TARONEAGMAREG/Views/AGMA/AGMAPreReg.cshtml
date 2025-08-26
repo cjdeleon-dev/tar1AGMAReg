@@ -1,0 +1,186 @@
+﻿
+@{
+    /**/
+
+    Layout = null;
+}
+
+<meta name="viewport" content="width=device-width" />
+<title>TARELCO 1 - AGMA 2025 Pre-registration</title>
+<header>
+    
+    <script src="~/Scripts/myjs/agmareg_v1.0.4.js"></script>
+
+    <link runat="server" rel="shortcut icon" href="~/tarelco1.ico" type="image/x-icon" />
+    <link runat="server" rel="icon" href="~/tarelco1.ico" type="image/ico" />
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="~/Content/myCSS/main.css" rel="stylesheet" />
+
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+    <script src="~/Scripts/jquery-3.6.1.js"></script>
+
+    <style>
+        .input-group-multi [class*='col-'] {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .input-group-multi .form-control {
+            border-right: 0;
+        }
+
+        .input-group-multi [class*='col-']:last-child .form-control {
+            border-radius: 0 4px 4px 0;
+            border-right: 1px solid #ccc;
+        }
+    </style>
+</header>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="offset-3 col-6">
+                <div style="text-align:center;"><h6 class="text-uppercase" style="color:blueviolet;"><u>Please use google chrome browser for better appearance.</u></h6></div>
+            </div>
+        </div><br />
+        <div class="row" style="margin:5px;">
+            <div class="col-lg-6">
+                <h4 class="text-center">TARELCO I - AGMA 2025 Online Pre-registration</h4>
+                <hr />
+                <p><i>Note: All fields with asterisk (*) are required. Providing incorrect information may result to rejection and disqualification of entries for the TARELCO I AGMA 2023 raffle.</i></p>
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div style="border:solid;border-color:cyan;text-align:justify;padding:5px;">
+                            <label class="text-danger">
+                                <strong>Member</strong>: Meter name will be used in registration.<br />
+                                <strong>Non-Member</strong>: Care-of name should be used for registration.<br />
+                                <strong>Others</strong>: Not in member or non-member types. (Usually guest).
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <label for="MemberType">Membership Type:<strong style="color:red;">*</strong></label><br />
+                        <hr />
+
+                        <select class="select form-control" id="cboMemberType" onchange="cboMemberOnChange()">
+                            <option value="0" selected>--SELECT TYPE--</option>
+                            <option value="1">Member</option>
+                            <option value="2">Non-Member</option>
+                            <option value="3">Others</option>
+                        </select>
+                        <p id="pMemberType" style="color:red;"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3" id="divAcctNo">
+                        <label for="AccountNo">Account Number:<strong style="color:red;">*</strong></label><br />
+                        <hr />
+                        <input type="text" class="form-control" id="txtAccountNo" placeholder="Acct. Number" maxlength="10" onkeypress="return isNumber(event)" />
+                        <p id="pAccountNo" style="color:red;"></p>
+                    </div>
+                    <div class="col-lg-9">
+                        <label for="Name">Name:<strong style="color:red;">*</strong></label><br />
+                        <hr />
+                        <input type="text" class="form-control" id="txtName" placeholder="Last Name, First Name Middle Name" onfocus="getDetailOfAcctNo()" />
+                        <p id="pName" style="color:red;"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <label for="Address">Address:<strong style="color:red;">*</strong></label><br />
+                        <hr />
+                        <input type="text" class="form-control" id="txtAddress" placeholder="Address" />
+                        <p id="pAddress" style="color:red;"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-7">
+                        <label for="Venue">Venue:<strong style="color:red;">*</strong></label><br />
+                        <hr />
+                        <select class="select form-control" id="cboVenue">
+                            <option value="0" selected>--SELECT VENUE--</option>
+                            <option value="1">TARELCO I Amacalan, Gerona</option>
+                            <option value="2">TAU Gymnasium, Camiling, Tarlac</option>
+                            <option value="3">Moncada Gymnasium, Moncada, Tarlac</option>
+                            <option value="4">Paniqui Gymnasium, Paniqui, Tarlac</option>
+                            <option value="5">Cuyapo LGU Gym, Cuyapo, Nueva Ecija</option>
+                        </select>
+                        <p id="pVenue" style="color:red;"></p>
+                    </div>
+                    <div class="col-lg-5" id="divMobileNo">
+                        <label for="MobileNo">Mobile No:</label><br />
+                        <hr />
+                        <div class="input-group mb-3">
+                            <span class="input-group-text" id="basic-addon3">+63</span>
+                            <input type="text" class="form-control" id="txtMobileNo" aria-describedby="basic-addon3" maxlength="10" placeholder="9xxxxxxxxx" onkeypress="isNumber(event)" data-toggle="tooltip" title="This will be used for further TARELCO I announcement.">
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div class="col-sm-12 text-dark">
+                        <p>
+                            <i>
+                                By clicking register, you hereby consent to the processing of your personal data,
+                                and agree that TARELCO I may collect and use the personal data you have provided as
+                                pre-registration for the attendance at its Annual General Membership Meeting.
+                            </i>
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <input type="submit" class="btn btn-info text-bg-primary" style="width:100%;" onclick="registerNow()" value="REGISTER" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 rightdiv" style="padding-top:3em;">
+                <img src="~/Content/images/AGMA2025.jpg" class="img-fluid" />
+                <div class="text-dark text-center">
+                    <h2>ANNUAL GENERAL MEMBERSHIP ASSEMBLY (AGMA) 2025</h2>
+                    <h4>TARLAC I ELECTRIC COOPERATIVE, INC.</h4>
+                    <p>Amacalan, Gerona, Tarlac, Philippines 2302</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLongTitle"></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="closeModal()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-primary text-uppercase text-center"><h4>You have been successfully registered!</h4></div>
+                    <hr /><br />
+                    <div class="text-danger text-uppercase text-center">
+                        <h6>Your reference number is:</h6>
+                    </div>
+                    <div class="text-center" id="divbarcodeimage">
+                        <img id="image" />
+                    </div>
+                    <br />
+                    <div class="text-center">
+                        <p>
+                            <strong>Note:</strong> Kindly take a screenshot of this reference ID and present it to the TARELCO I personnel in charge on September 13, 2025 10:00 AM onwards at your chosen venue.<br />
+                            Also bring atleast (1) one valid government ID to validate your identity.
+                        </p>
+                        <p>Good luck!</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

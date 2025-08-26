@@ -1,0 +1,185 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<meta name="viewport" content="width=device-width" />
+<title>TARELCO 1 - AGMA 2025 VERIFIER</title>
+<header>
+
+    <script src="~/Scripts/myjs/agmaverify_v1.0.6.js"></script>
+
+    <link runat="server" rel="shortcut icon" href="~/tarelco1.ico" type="image/x-icon" />
+    <link runat="server" rel="icon" href="~/tarelco1.ico" type="image/ico" />
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="~/Content/myCSS/main.css" rel="stylesheet" />
+
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+
+    <script src="~/Scripts/jquery-3.6.1.js"></script>
+
+    <style>
+        .input-group-multi [class*='col-'] {
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .input-group-multi .form-control {
+            border-right: 0;
+        }
+
+        .input-group-multi [class*='col-']:last-child .form-control {
+            border-radius: 0 4px 4px 0;
+            border-right: 1px solid #ccc;
+        }
+    </style>
+</header>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="offset-3 col-6">
+                @if (ViewBag.Area == 1)
+                {
+                    <h3>AGMA 2025 MAIN PRE-REG Verification</h3>
+                }
+                @if (ViewBag.Area == 2)
+                {
+                    <h3>AGMA 2025 CAMILING PRE-REG Verification</h3>
+                }
+                @if (ViewBag.Area == 3)
+                {
+                    <h3>AGMA 2025 MONCADA PRE-REG Verification</h3>
+                }
+                @if (ViewBag.Area == 4)
+                {
+                    <h3>AGMA 2025 PANIQUI PRE-REG Verification</h3>
+                }
+                @if (ViewBag.Area == 5)
+                {
+                    <h3>AGMA 2025 CUYAPO PRE-REG Verification</h3>
+                }
+
+                @if (ViewBag.Area < 1 || ViewBag.Area > 5)
+                {
+                    <div>
+                        <h3>No Area Id Detected.</h3>
+                        <hr />
+                        <p>Please contact your system administrator here: +639075829672.</p>
+                        <p>Thank you.</p>
+                    </div>
+                }
+                else
+                {
+                    <hr />
+                    <input type="hidden" id="txtvenueid" value="@ViewBag.Area" readonly="readonly" />
+                    <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon3">SCAN BARCODE HERE: </span>
+                        <input type="text" class="form-control" id="txtbarcode" aria-describedby="basic-addon3" maxlength="25" placeholder="XXXXXX-XXXX-XXXXXX-XXXXXX" onkeypress="isEnter(event)" autofocus>
+                        <p id="pbarcode" style="color:red;"></p>
+                    </div>
+                    <hr />
+                    <div id="divDetails">
+                        <table style="min-width:100%">
+                            <tr>
+                                <td style="padding:5px;text-align:right;" colspan="2"><input type="hidden" class="form-control" id="Id" readonly="readonly" style="border-style:dashed;" /></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:5px;text-align:right;"><strong>ACCOUNT NO:</strong></td>
+                                <td>
+                                    <input type="text" class="form-control" id="AccountNo" readonly="readonly" style="border-style:dashed;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:5px;text-align:right;"><strong>NAME:</strong></td>
+                                <td>
+                                    <input type="text" class="form-control" id="Name" readonly="readonly" style="border-style:dashed;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:5px;text-align:right;"><strong>ADDRESS:</strong></td>
+                                <td>
+                                    <input type="text" class="form-control" id="Address" readonly="readonly" style="border-style:dashed;" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:5px;text-align:right;"><strong>MOBILE NO:</strong></td>
+                                <td>
+                                    <input type="text" class="form-control" id="MobileNo" readonly="readonly" style="border-style:dashed;" />
+                                </td>
+                            </tr>
+                        </table>
+                        <br />
+                        <div class="row">
+                            <div class="offset-4 col-4">
+                                <input type="button" id="btnAttended" class="btn btn-primary" value="SAVE RAFFLE ENTRY" style="min-width:100%;" onclick="saveRaffleEntry();" />
+                            </div>
+                        </div>
+                    </div>
+                    //MODAL FOR PRINTING RAFFLE TICKET
+                    <div class="modal fade" id="myRTicketModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal" onclick="location.reload()">X</button>
+                                    <h4 class="modal-title" id="myModalLabel">Printing Raffle Ticket</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <form>
+                                        <div class="form-group">
+                                            <embed src="" width="100" height="500" type="application/pdf" id="rticket" />
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal" onclick="location.reload()">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    //MODAL FOR SEARCHING ACCOUNT
+                    <div class="modal fade" id="mySearchModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal" onclick="location.reload()">X</button>
+                                    <h4 class="modal-title" id="myModalLabel">Search Data</h4>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-8">
+                                            <label>Name to be searched: </label>
+                                            <input type="text" class="form-control" id="txtSearchName" placeholder="Name" />
+                                        </div>
+                                        <div class="col-4">
+                                            <br />
+                                            <input type="button" class="btn btn-primary" id="btnSearch" onclick="searchName()" value="SEARCH" />
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div style="overflow:scroll;" id="divSeachResult">
+
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-default" data-dismiss="modal" onclick="location.reload()">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</body>
+@section Scripts{
+    <script>
+        $(document).ready(focusOnBarcodeField());
+    </script>
+}
