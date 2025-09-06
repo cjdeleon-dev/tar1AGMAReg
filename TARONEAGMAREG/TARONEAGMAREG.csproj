@@ -335,6 +335,9 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Reports\rptFoodStub.rdlc" />
+    <EmbeddedResource Include="Reports\rptRaffleStub.rdlc" />
+    <EmbeddedResource Include="Reports\rptClaimantStub.rdlc" />
     <EmbeddedResource Include="Reports\rptRaffleTicket.rdlc" />
   </ItemGroup>
   <PropertyGroup>

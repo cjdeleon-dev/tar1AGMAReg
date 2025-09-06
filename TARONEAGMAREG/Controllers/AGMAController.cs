@@ -138,14 +138,27 @@ namespace TARONEAGMAREG.Controllers
             LocalReport lr = new LocalReport();
             string p = string.Empty;
 
+            LocalReport ls = new LocalReport();
+            string q = string.Empty;
+
+            LocalReport lt = new LocalReport();
+            string r = string.Empty;
+
             p = Path.Combine(Server.MapPath("/Reports"), "rptRaffleTicket.rdlc");
+            //p = Path.Combine(Server.MapPath("/Reports"), "rptClaimantStub.rdlc");
+            //q = Path.Combine(Server.MapPath("/Reports"), "rptRaffleStub.rdlc");
+            //r = Path.Combine(Server.MapPath("/Reports"), "rptFoodStub.rdlc");
 
             lr.ReportPath = p;
+            //ls.ReportPath = q;
+            //lt.ReportPath = r;
 
             //ReportDataSource for Header
             ReportDataSource rptdatasrc = new ReportDataSource("dsRaffleTicket", tblSource);
 
             lr.DataSources.Add(rptdatasrc);
+            //ls.DataSources.Add(rptdatasrc);
+            //lt.DataSources.Add(rptdatasrc);
 
             string mt, enc, f;
             string[] s;
@@ -153,6 +166,21 @@ namespace TARONEAGMAREG.Controllers
 
             //Rendering
             byte[] b = lr.Render("PDF", null, out mt, out enc, out f, out s, out w);
+            //byte[] c = ls.Render("PDF", null, out mt, out enc, out f, out s, out w);
+            //byte[] d = lt.Render("PDF", null, out mt, out enc, out f, out s, out w); 
+
+            //var cl = new System.Net.WebClient();
+            //cl.Headers.Add("Content-Type", "application/octet-stream");
+            //cl.UploadData("http://192.168.3.12:50108/", c);
+
+            //var cm = new System.Net.WebClient();
+            //cm.Headers.Add("Content-Type", "application/octet-stream");
+            //cm.UploadData("http://192.168.3.12:50108/", b);
+
+            //var cn = new System.Net.WebClient();
+            //cn.Headers.Add("Content-Type", "application/octet-stream");
+            //cn.UploadData("http://192.168.3.12:50108/", d);
+
 
             return File(b, mt);
 
